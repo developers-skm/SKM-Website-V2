@@ -54,11 +54,11 @@ const LOCAL_ANSWERS = [
     sources: [SITE + '/quality/traceability'],
   })),
   {
-    test: /\b(pack(ag(e|es|ing))?|bags?|cartons?|pallecon|ibc|pack sizes?)\b/i,
+    test: /\b(pack(ag(e|es|ing))?|bags?|corrugated box(es)?|cartons?|pallecon|ibc|pack sizes?)\b/i,
     answer:
       "SKM packaging options:\n" +
       "• **Kraft paper bag (powder)** - multi-wall kraft paper bag: 10 Kg.\n" +
-      "• **Cartons (powder)** - HDPE inner bag in a corrugated carton: 20 Kg, 25 Kg.\n" +
+      "• **Corrugated box (powder)** - HDPE inner bag in a corrugated box: 20 Kg, 25 Kg.\n" +
       "• **Bag-in-Box (liquid)** - for chilled and frozen liquid egg: 5 L, 10 L, 20 L.\n" +
       "• **Tetra Pack (liquid)** - 250 mL, 500 mL, 1000 mL.\n" +
       "• **Bulk (liquid)** - 1000 L on request.\n" +

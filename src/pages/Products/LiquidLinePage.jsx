@@ -10,7 +10,7 @@ export default function LiquidLinePage({ onPageChange }) {
       seo={{
         title: 'Liquid Line | How SKM Liquid Egg Is Made',
         description: 'From biosecure farms to hygienic packaging - see how SKM liquid egg products are made through a HACCP-monitored breaking and pasteurisation line.',
-        keywords: 'liquid egg manufacturing process, pasteurised liquid egg, SKM liquid line, egg processing plant',
+        keywords: 'liquid egg manufacturing process, pasteurised liquid egg, SKM liquid line, egg processing facility',
         canonical: 'https://www.skmegg.com/liquid_line',
       }}
       onPageChange={onPageChange}

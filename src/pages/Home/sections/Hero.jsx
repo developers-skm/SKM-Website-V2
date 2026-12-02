@@ -159,7 +159,7 @@ export default function Hero({ onPageChange }) {
                 description. */}
             <ul className="list-none p-0 m-0 flex flex-col gap-2 sm:gap-3 font-body text-[12px] sm:text-[14px] lg:text-[15px] text-white/75 leading-[1.45] sm:leading-[1.6]">
               {[
-                'One of the largest fully integrated egg processing plants, delivering world-class quality and certified excellence.',
+                'One of the largest fully integrated egg processing facilities, delivering world-class quality and certified excellence.',
                 'Partner with us and experience the quality of our premium egg ingredients in your products. Since 1997.',
                 <>
                   <span className="font-semibold text-white/90">Globally Recognized Certifications:</span>{' '}

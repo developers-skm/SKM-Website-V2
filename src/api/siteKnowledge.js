@@ -24,7 +24,7 @@ const sources = import.meta.glob('../pages/**/*.jsx', { query: '?raw', import: '
 const PAGES = [
   { file: 'Infra/sections/PoultryFarm.jsx', page: 'poultry_farm', title: 'Poultry Farm', image: poultryHero, topicImages: [{ test: /cage/i, image: cageFreeImg }] },
   { file: 'Infra/sections/FeedMill.jsx', page: 'feed_mill', title: 'Feed Mill', image: feedMillHero },
-  { file: 'Infra/sections/EggProcessingPlant.jsx', page: 'egg_processing_plant', title: 'Egg Processing Plant', image: factoryImg },
+  { file: 'Infra/sections/EggProcessingPlant.jsx', page: 'egg_processing_plant', title: 'Egg Processing Facility', image: factoryImg },
   { file: 'Quality/sections/Certifications.jsx', page: 'certifications', title: 'Certifications', image: certificateImg },
   { file: 'Quality/QualityFoodSafetyTraceabilityPage.jsx', page: 'quality_food_safety_traceability', title: 'Quality, Food Safety & Traceability', image: traceabilityImg },
   { file: 'Quality/sections/Traceability.jsx', page: 'traceability', title: 'Traceability', image: traceabilityImg },

@@ -132,9 +132,9 @@ export default function EggProcessingPlant() {
       {/* ── Hero ── */}
       <PageHeroBanner
         image={CampusOverview}
-        alt="Aerial view of the SKM egg processing plant campus"
+        alt="Aerial view of the SKM egg processing facility campus"
         label="Infrastructure"
-        title="Egg Processing Plant"
+        title="Egg Processing Facility"
         description="European Union (EU) Directive compliance egg processing facility with a capacity of 2 million eggs per day, producing premium egg products under stringent food safety standards."
       />
 

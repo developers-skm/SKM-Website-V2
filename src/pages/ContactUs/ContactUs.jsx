@@ -32,7 +32,7 @@ export default function ContactUs({ onPageChange, onModalVisibilityChange }) {
     <div className="w-full flex flex-col relative">
       <SEO 
         title="Contact SKM Egg Products | Get Egg Powder & Liquid Egg Enquiry"
-        description="Contact SKM Egg Products for egg powder and liquid egg product enquiries. Reach our corporate headquarters or egg processing factory in Erode, Tamil Nadu. Sales, careers, and vendor enquiries welcome."
+        description="Contact SKM Egg Products for egg powder and liquid egg product enquiries. Reach our corporate headquarters or egg processing facility in Erode, Tamil Nadu. Sales, careers, and vendor enquiries welcome."
         keywords="contact egg powder supplier, egg powder enquiry, egg product supplier contact, buy egg powder India, egg exporter contact, SKM egg products contact, egg powder quote, liquid egg enquiry, wholesale egg powder contact, egg product sample request"
         canonical="https://www.skmegg.com/contact-us"
       />

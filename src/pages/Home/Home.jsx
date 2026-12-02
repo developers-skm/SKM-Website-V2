@@ -4,6 +4,7 @@ import { scrollToSectionId } from '../../components/Navbar/useProductDiscoveryNa
 import Hero from './sections/Hero';
 import ApplicationAreas from './sections/ApplicationAreas';
 import ProductFamilies from './sections/ProductFamilies';
+import FreshEggCloseness from './sections/FreshEggCloseness';
 import CompanyIntro from './sections/CompanyIntro';
 import HomeJourney from './sections/HomeJourney';
 import WhyUs from './sections/WhyUs';
@@ -49,6 +50,9 @@ export default function Home({ onPageChange, prefill }) {
 
       {/* 2. Product families */}
       <ProductFamilies onPageChange={onPageChange} />
+
+      {/* 2b. How close are we to fresh egg - interactive egg tray */}
+      <FreshEggCloseness />
 
       {/* 3. Application Finder - "What are you making?" */}
       <ApplicationAreas onPageChange={onPageChange} />

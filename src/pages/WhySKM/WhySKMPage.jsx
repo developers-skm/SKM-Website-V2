@@ -12,7 +12,7 @@ const qualityCards = [
 ];
 
 const infraCards = [
-  { title: 'Egg Processing Plant', stat: '2M', statLabel: 'Eggs Processed Daily', description: 'European Union (EU) Compliance facility, approved under Indian Export of Egg Products Rules 1997.', page: 'egg_processing_plant' },
+  { title: 'Egg Processing Facility', stat: '2M', statLabel: 'Eggs Processed Daily', description: 'European Union (EU) Compliance facility, approved under Indian Export of Egg Products Rules 1997.', page: 'egg_processing_plant' },
   { title: 'Poultry Farm', stat: '2.4M', statLabel: 'Layers Housed', description: 'ISO 22000 certified integrated farms with environmentally controlled sheds and full biosecurity.', page: 'poultry_farm' },
   { title: 'Feed Mill', stat: 'Residue compliance', statLabel: 'Residue verified ingredients', description: 'In-house feed mill screening every ingredient for mycotoxins, pesticides, and antibiotics.', page: 'feed_mill' },
   { title: 'Laboratory', stat: 'Since 2006', statLabel: 'NABL Accredited', description: 'GC - ECD /FID, HPLC, and LC MS/MS testing platforms for raw material, water and finished products.', page: 'quality_food_safety_traceability' },
@@ -24,7 +24,7 @@ export default function WhySKMPage({ onPageChange }) {
       seo={{
         title: 'Why SKM | Certifications, Quality & Infrastructure',
         description: 'SKM Egg Products is BRCGS, ISO 22000, Halal & Kosher certified, EU/USDA approved, and operates a fully integrated egg processing facility. Explore our certifications, quality systems, and infrastructure.',
-        keywords: 'egg powder certifications, BRCGS egg products, ISO 22000 egg powder, EU approved egg exporter, halal egg powder, kosher egg powder, egg processing plant India, NABL accredited egg lab',
+        keywords: 'egg powder certifications, BRCGS egg products, ISO 22000 egg powder, EU approved egg exporter, halal egg powder, kosher egg powder, egg processing facility India, NABL accredited egg lab',
         canonical: 'https://www.skmegg.com/why_skm',
       }}
       onPageChange={onPageChange}

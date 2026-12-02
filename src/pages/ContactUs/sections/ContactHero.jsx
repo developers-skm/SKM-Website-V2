@@ -45,7 +45,7 @@ export default function ContactHero() {
           variants={itemVariants}
           className="font-body text-[16px] sm:text-[18px] text-surface-500 max-w-2xl leading-[30px] m-0"
         >
-          We are here to support your requirements. Connect with our corporate headquarters, advanced egg processing factory, or division heads.
+          We are here to support your requirements. Connect with our corporate headquarters, advanced egg processing facility, or division heads.
         </motion.p>
       </motion.div>
     </div>

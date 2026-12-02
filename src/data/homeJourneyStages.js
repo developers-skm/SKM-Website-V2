@@ -105,7 +105,7 @@ const homeJourneyStages = [
     // "Bag in Box" entry description) + "Zoning & Hygiene Control" info
     // block from the same page.
     image: PackagingImg,
-    whatHappens: 'Primary containment uses a high-density polyethylene (HDPE) inner bag for moisture protection, enclosed within a robust corrugated carton box for safe stacking and transport.',
+    whatHappens: 'Primary containment uses a high-density polyethylene (HDPE) inner bag for moisture protection, enclosed within a robust corrugated box for safe stacking and transport.',
     whatIsControlled: 'Strict zoning protocols (red, white, and neutral areas) prevent cross-contamination, with dedicated tools and consumables for each zone.',
     recordsAndChecks: 'Personnel hygiene is tightly controlled through mandatory sanitation procedures, protective clothing, environmental swabbing, and routine air quality monitoring.',
     route: 'customised_packages',

@@ -42,7 +42,7 @@ export const PRODUCT_CATEGORIES = {
 // Shared pack-type rule for every egg powder product (and powder mixes).
 export const POWDER_PACK_TYPES = [
   { type: 'Kraft paper bag', sizes: ['10kg'] },
-  { type: 'Cartons', sizes: ['20kg', '25kg'] },
+  { type: 'Corrugated Box', sizes: ['20kg', '25kg'] },
 ];
 
 // Shared pack-type rule for every liquid egg product.

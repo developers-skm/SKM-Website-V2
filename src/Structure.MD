@@ -77,7 +77,7 @@ Sections: 1
 
 ## Infrastructure
 
-### Egg Processing Plant | EU & USDA Approved Facility — `/egg_processing_plant` (EggProcessingPlantPage.jsx)
+### Egg Processing Facility | EU & USDA Approved Facility — `/egg_processing_plant` (EggProcessingPlantPage.jsx)
 Sections: 1
 1. EggProcessingPlant — 2M eggs/day capacity, spray dryers, pasteurizers, albumen/yolk separation lines
 
@@ -313,7 +313,7 @@ Sections: 6 (shared ProductPage shell)
 ### Egg Product Packaging | Bulk Egg Powder & Liquid Packaging Options — `/customised_packages` (CustomizedPackagesPage.jsx)
 Sections: 3 (custom layout)
 1. Hero — "Customized Packages" intro
-2. Package Type Overview — 4 packaging format cards (Bag in Box/HDPE+Carton, Bag in Bag/Paper Bag, LDPE Liquid Bag, Pallecon IBC)
+2. Package Type Overview — 4 packaging format cards (Bag in Box/HDPE+Corrugated Box, Bag in Bag/Paper Bag, LDPE Liquid Bag, Pallecon IBC)
 3. StickyQuoteCTA — floating request-quote CTA
 
 ### Specialty Egg Liquids | Tetra Pack Pasteurized Egg Products — `/speciality_egg_liquids` (SpecialityEggLiquidPage.jsx)

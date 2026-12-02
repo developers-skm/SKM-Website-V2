@@ -40,7 +40,7 @@ export default function CeoMessage() {
           {/* Quote - preview blockquote with left red border */}
           <div className="relative z-10 w-full border-l-4 border-brand-600 pl-8 py-4 bg-[rgba(228, 10, 24,0.02)] rounded-r-[10px]">
             <p className="font-body text-[17px] sm:text-[19px] font-medium leading-[30px] text-surface-700 m-0 italic">
-              "SKM EGG Products is a finest example of how a strong value system and drive for excellence can keep you ahead in a competitive environment. Thinking out of the shell was a mantra we adopted consciously not just to give ourselves the edge but also to keep pushing ourselves to innovate. Today, we are one of the Asia's biggest egg processing plant, the future looks both exciting and promising to us."
+              "SKM EGG Products is a finest example of how a strong value system and drive for excellence can keep you ahead in a competitive environment. Thinking out of the shell was a mantra we adopted consciously not just to give ourselves the edge but also to keep pushing ourselves to innovate. Today, we are one of the Asia's biggest egg processing facility, the future looks both exciting and promising to us."
             </p>
           </div>
 

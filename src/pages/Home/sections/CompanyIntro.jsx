@@ -16,7 +16,7 @@ import CircularApproach from '../../../assets/home/circular-approach.jpeg';
 // from src/pages/Infra/sections/EggProcessingPlant.jsx `infoBlocks` (real
 // facility copy - facility compliance, process excellence, zoning/hygiene,
 // biogas sustainability) - same content already approved and live on the
-// Egg Processing Plant page, restructured for this composition, not
+// Egg Processing Facility page, restructured for this composition, not
 // invented. Each block activates on scroll via IntersectionObserver-driven
 // whileInView, swapping the sticky image via crossfade.
 const blocks = [

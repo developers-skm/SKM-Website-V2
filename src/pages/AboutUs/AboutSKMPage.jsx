@@ -685,7 +685,7 @@ function LeadershipMessageSection({ onPageChange }) {
               "
             </motion.span>
             <p className="font-body text-[16px] sm:text-[18px] font-medium leading-[1.7] text-surface-700 m-0 italic">
-              "SKM EGG Products is a finest example of how a strong value system and drive for excellence can keep you ahead in a competitive environment. Thinking out of the shell was a mantra we adopted consciously not just to give ourselves the edge but also to keep pushing ourselves to innovate. Today, we are one of the Asia's biggest egg processing plant, the future looks both exciting and promising to us."
+              "SKM EGG Products is a finest example of how a strong value system and drive for excellence can keep you ahead in a competitive environment. Thinking out of the shell was a mantra we adopted consciously not just to give ourselves the edge but also to keep pushing ourselves to innovate. Today, we are one of the Asia's biggest egg processing facility, the future looks both exciting and promising to us."
             </p>
           </div>
           <div className="w-14 h-[3px] rounded-full bg-brand-600" />
@@ -796,14 +796,14 @@ function VisionMissionValuesSection() {
 
 // Section 5 - Integrated business model. Connects feed, farm, plant,
 // laboratory, and export operations using real facts already established
-// this session (Feed Mill / Poultry Farm / Egg Processing Plant /
+// this session (Feed Mill / Poultry Farm / Egg Processing Facility /
 // Laboratory pages, and GlobalReachPage's real export/branch facts). "See
 // How We Control the Supply Chain" routes to the real Manufacturing and
 // Supply hub page.
 const BUSINESS_MODEL_STAGES = [
   { label: 'Feed', fact: 'In-house feed mill screens every ingredient for mycotoxins, pesticides, and antibiotic residues before formulation.' },
   { label: 'Egg Production', fact: '2.4 million layers housed across ISO 22000 certified integrated farms, producing approximately 164 million eggs annually.' },
-  { label: 'Egg Processing', fact: 'European Union (EU) - Directive compliance processing plant handling up to 2 million eggs per day across dedicated yolk and albumen lines.' },
+  { label: 'Egg Processing Facility', fact: 'European Union (EU) - Directive compliance processing facility handling up to 2 million eggs per day across dedicated yolk and albumen lines.' },
   { label: 'Branded selling', fact: 'Premium-quality eggs are precisely graded and individually printed with the company seal and Date of Packing (DoP) to ensure quality and traceability.' },
   // Real, verbatim-sourced facts from EggProcessingPlant.jsx / SustainabilityCommunityPage.jsx:
   // integrated biogas facility, 70-tonne poultry litter handling capacity,

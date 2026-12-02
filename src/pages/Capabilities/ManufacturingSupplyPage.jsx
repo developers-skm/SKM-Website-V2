@@ -10,13 +10,13 @@ import farmToPortImage from '../../assets/5. INFRASTRUCTURE/Manufacturing Supply
 
 // Manufacturing and Supply - new page, Section 1 (Capabilities hero) only,
 // per this task's scope. Replaces the "Capabilities" dropdown in the navbar
-// (previously: Capabilities Overview, Egg Processing Plant, Poultry Farm,
+// (previously: Capabilities Overview, Egg Processing Facility, Poultry Farm,
 // Feed Mill, Laboratory, Our Journey) with a single link to this page.
 //
 // All 4 capacity statistics are real and already published elsewhere in
 // the app (WhySKMPage.jsx infraCards, GlobalReachPage.jsx hero
 // description) - reused verbatim here, not recalculated or invented:
-// - 2M eggs processed per day (Egg Processing Plant, EU & USDA-compliant)
+// - 2M eggs processed per day (Egg Processing Facility, EU & USDA-compliant)
 // - 2.4M layers housed across ISO 22000 certified integrated farms
 // - 100% of feed ingredients screened for mycotoxins/pesticides/antibiotics
 // - 30+ countries served via dedicated regional branches
@@ -28,13 +28,13 @@ import farmToPortImage from '../../assets/5. INFRASTRUCTURE/Manufacturing Supply
 //
 // Buttons: "Explore Our Facilities" routes to the real Capabilities
 // Overview page (src/pages/WhySKM/WhySKMPage.jsx, route `why_skm`), which
-// links out to each individual facility (Egg Processing Plant, Poultry
+// links out to each individual facility (Egg Processing Facility, Poultry
 // Farm, Feed Mill, Laboratory) - the same real destinations the removed
 // dropdown pointed to, just reached one click further in via a real hub
 // rather than duplicated as a second facilities index. "Discuss Supply
 // Requirements" routes to the real Contact Us page.
 //
-// Section 2 (Egg processing plant): all 7 requested facts are real,
+// Section 2 (Egg processing facility): all 7 requested facts are real,
 // verbatim/derived from src/pages/Infra/sections/EggProcessingPlant.jsx —
 // processing stages (egg breaking → pasteurisation → drying/filling →
 // cold storage, the real processAreaImages sequence), separation lines
@@ -56,7 +56,7 @@ const HERO_HOTSPOTS = [
   { route: 'poultry_farm', label: 'Poultry Farm', left: 52, top: 40, width: 40, height: 24 },
   // Open-yard pens at the right edge - opens Poultry Farm scrolled to its "Cage free farm" card.
   { route: 'poultry_farm', label: 'Cage Free Farm', anchor: 'cage-free-farm', left: 82, top: 29, width: 18, height: 13 },
-  { route: 'egg_processing_plant', label: 'Egg Processing Plant', left: 53, top: 64, width: 43, height: 31 },
+  { route: 'egg_processing_plant', label: 'Egg Processing Facility', left: 53, top: 64, width: 43, height: 31 },
   { route: 'global_reach', label: 'Export & Dispatch', left: 2, top: 62, width: 30, height: 36 },
   { route: 'csr_sustainability', label: 'Biogas & Sustainability', left: 3, top: 33, width: 26, height: 20 },
 ];
@@ -118,9 +118,9 @@ function EggProcessingPlantSection({ onPageChange }) {
           transition={{ duration: reduceMotion ? 0.01 : 0.6 }}
           className="flex flex-col gap-4 max-w-2xl"
         >
-          <span className="section-label">Egg processing plant</span>
+          <span className="section-label">Egg processing facility</span>
           <h2 className="font-heading font-bold text-[30px] sm:text-[44px] lg:text-[50px] leading-[1.1] lg:leading-[1.05] text-heading tracking-tight m-0">
-            Egg Processing Plant
+            Egg Processing Facility
           </h2>
         </motion.div>
 
@@ -633,7 +633,7 @@ export default function ManufacturingSupplyPage({ onPageChange }) {
       seo={{
         title: 'Manufacturing and Supply | SKM Egg Products',
         description: 'Production scale, supply consistency, packaging, and dispatch behind SKM Egg Products - 2 million eggs processed daily, 2.4 million layers, exporting to 30+ countries.',
-        keywords: 'egg powder manufacturing capacity, egg processing plant scale, egg product supply chain, bulk egg powder supplier, egg product export capacity',
+        keywords: 'egg powder manufacturing capacity, egg processing facility scale, egg product supply chain, bulk egg powder supplier, egg product export capacity',
         canonical: 'https://www.skmegg.com/manufacturing_and_supply',
       }}
       onPageChange={onPageChange}
@@ -827,7 +827,7 @@ export default function ManufacturingSupplyPage({ onPageChange }) {
         <PoultryFarmsSection onPageChange={onPageChange} />
         <CurvedDivider bg="#ececec" fill="#fff" />
 
-        {/* Section 4 - Egg processing plant */}
+        {/* Section 4 - Egg processing facility */}
         <EggProcessingPlantSection onPageChange={onPageChange} />
         <CurvedDivider bg="#fff" fill="#ececec" />
 

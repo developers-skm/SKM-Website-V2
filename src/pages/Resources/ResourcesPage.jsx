@@ -419,12 +419,12 @@ const FAQ_CATEGORIES = [
   {
     category: 'Samples',
     question: 'Can I request a product sample?',
-    answer: 'Yes, SKM can provide product samples for evaluation. Please contact our sales team to request a sample, specifying the product and quantity needed.',
+    answer: 'Yes, you can request a product sample. Samples will be dispatched within 4 days of receiving your request.',
   },
   {
     category: 'Packaging',
     question: 'What packaging formats are available?',
-    answer: 'Powders ship in kraft paper bags (10 Kg) and cartons (20 Kg, 25 Kg). Liquids ship in Bag-in-Box (5 L, 10 L, 20 L) and Tetra Pack (250 mL, 500 mL, 1000 mL), with 1000 L available on request.',
+    answer: 'Powders ship in kraft paper bags (10 Kg) and corrugated boxes (20 Kg, 25 Kg). Liquids ship in Bag-in-Box (5 L, 10 L, 20 L) and Tetra Pack (250 mL, 500 mL, 1000 mL), with 1000 L available on request.',
   },
   {
     category: 'Storage',

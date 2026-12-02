@@ -31,7 +31,7 @@ const raw = [
   ['egg-conveyor', `${P}/Egg conveyor.webp`, 'manufacturing', 'Egg Conveyor', 'Rows of white eggs travelling on the processing conveyor'],
   ['albumen-dryer', `${P}/Albumen Dryer.webp`, 'manufacturing', 'Albumen Dryer', 'Stainless steel albumen drying equipment in the process area'],
   ['yolk-dryer', `${P}/Yolk Dryer.webp`, 'manufacturing', 'Yolk Dryer', 'Yolk drying equipment inside the clean process area'],
-  ['pasteurization', `${P}/Pasteurization.webp`, 'manufacturing', 'Pasteurisation', 'Pasteurisation line inside the egg processing plant'],
+  ['pasteurization', `${P}/Pasteurization.webp`, 'manufacturing', 'Pasteurisation', 'Pasteurisation line inside the egg processing facility'],
   ['liquid-filling', `${P}/Liquid filling.webp`, 'manufacturing', 'Liquid Filling', 'Liquid egg filling machinery in the filling hall'],
   ['concentration', `${P}/Concentration.webp`, 'manufacturing', 'Concentration', 'Concentration section with stainless steel tanks and piping'],
   ['hot-room', `${P}/Hot room.webp`, 'manufacturing', 'Hot Room', 'Egg trays stacked inside the hot room'],

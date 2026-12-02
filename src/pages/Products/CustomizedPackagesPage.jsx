@@ -28,11 +28,11 @@ const packagingData = [
     title: 'Bag in Box',
     subtitle: 'Corrugated Box',
     description:
-      'Primary containment uses a high-density polyethylene (HDPE) inner bag for moisture protection, enclosed within a robust corrugated carton box for safe stacking and transport.',
+      'Primary containment uses a high-density polyethylene (HDPE) inner bag for moisture protection, enclosed within a robust corrugated box for safe stacking and transport.',
     skus: ['25 Kg', '20 Kg'],
     images: [
       { src: HdpeBagImg, label: 'Primary Container - HDPE Bag' },
-      { src: CartonBoxImg, label: 'Secondary Container - Carton Box' },
+      { src: CartonBoxImg, label: 'Secondary Container - Corrugated Box' },
     ],
     icon: (
       <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
@@ -113,7 +113,7 @@ export default function CustomizedPackagesPage({ onPageChange }) {
       {/* SEO */}
       <SEO
         title="Egg Product Packaging | Bulk Egg Powder & Liquid Packaging Options"
-        description="SKM offers industrial egg product packaging - 10kg kraft paper bags, 20kg and 25kg cartons, Bag-in-Box, Tetra Pack, Pallecon IBCs. Flexible bulk packaging for egg powder and liquid egg products. Exporter from India."
+        description="SKM offers industrial egg product packaging - 10kg kraft paper bags, 20kg and 25kg corrugated boxes, Bag-in-Box, Tetra Pack, Pallecon IBCs. Flexible bulk packaging for egg powder and liquid egg products. Exporter from India."
         keywords="egg powder packaging, bag-in-box egg powder, 25kg egg powder bag, liquid egg packaging, Pallecon egg, IBC egg liquid, egg product bulk packaging, LDPE egg bag, egg powder paper bag, bulk egg packaging options, egg product container, egg liquid bulk packaging"
         canonical="https://www.skmegg.com/customised_packages"
         jsonLd={{

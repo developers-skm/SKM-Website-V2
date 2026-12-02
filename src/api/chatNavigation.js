@@ -38,7 +38,7 @@ const SITE_PAGES = [
   { test: /^(certifications?|certificates?|certified)$/, page: 'certifications', label: 'Certifications' },
   { test: /^(traceability|traceable)$/, page: 'traceability', label: 'Traceability' },
   { test: /^(quality management( system)?|qms)$/, page: 'quality_management_system', label: 'Quality Management System' },
-  { test: /^(egg processing( plant)?|processing plant|plant|factory)$/, page: 'egg_processing_plant', label: 'Egg Processing Plant' },
+  { test: /^(egg processing( plant)?|processing plant|plant|factory)$/, page: 'egg_processing_plant', label: 'Egg Processing Facility' },
   { test: /^(poultry farm|poultry|farm|cage free( farm)?)$/, page: 'poultry_farm', label: 'Poultry Farm' },
   { test: /^(feed mill|feed|mill)$/, page: 'feed_mill', label: 'Feed Mill' },
   { test: /^(sustainability|sustainable|csr|community|sustainability (and|&) community)$/, page: 'sustainability_and_community', label: 'Sustainability & Community' },

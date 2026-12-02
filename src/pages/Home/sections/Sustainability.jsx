@@ -75,7 +75,7 @@ function TrustSlideshow({ slides, alt, reduceMotion }) {
 // 5.2M units/year wind and solar energy figure) - that page has no photography of its
 // own, so real plant utility/environmental imagery (biogas facility,
 // effluent treatment, utility overview - the site's actual sustainability-
-// adjacent infrastructure, also used on the Egg Processing Plant page) is
+// adjacent infrastructure, also used on the Egg Processing Facility page) is
 // used here rather than generic stock. Oversized 01/02/03 editorial anchors,
 // asymmetric per-story layout, no green-tech card grid.
 const stories = [

@@ -46,7 +46,7 @@ const infoBlocks = [
   },
   {
     title: 'Farm-to-Feed Traceability',
-    body: 'The in-house laboratory continuously monitors feed quality parameters, supporting a closed-loop supply chain. Integration between the feed mill, farm operations, and egg processing plant ensures that nutritional inputs are directly linked to final product quality and safety outcomes.',
+    body: 'The in-house laboratory continuously monitors feed quality parameters, supporting a closed-loop supply chain. Integration between the feed mill, farm operations, and egg processing facility ensures that nutritional inputs are directly linked to final product quality and safety outcomes.',
     icon: (
       <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
         <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
