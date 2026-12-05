@@ -1,6 +1,7 @@
 import journeyStages from '../data/journeyStages';
 import { siteAnswer, suggestProducts } from './siteKnowledge';
 import { resolveNavigation } from './chatNavigation';
+import { findQaAnswer } from './qaMatch';
 import officeLocations from '../data/officeLocations';
 import products, { getTdsUrl, getProductById, PRODUCT_CATEGORIES } from '../data/products';
 
@@ -443,6 +444,27 @@ function productsMentioned(text) {
   return found.sort((a, b) => a.at - b.at).slice(0, 3).map((f) => f.p);
 }
 
+// A reply from the Q&A file, with product cards for the products it names and a
+// button to the right page.
+const QA_ACTIONS = {
+  Ordering: [{ label: 'Get a Quote', page: 'get-quote' }],
+  Export: [{ label: 'Get a Quote', page: 'get-quote' }],
+  Technical: TECHNICAL_ACTIONS,
+  Contact: [{ label: 'Contact SKM', page: 'contact-us' }],
+};
+
+function qaReply({ category, answer }) {
+  const shown = productsMentioned(answer);
+  return {
+    answer,
+    sources: [],
+    products: shown.length
+      ? shown.map((p) => ({ id: p.id, page: p.page, title: p.title, image: p.image, description: p.shortDescription }))
+      : undefined,
+    actions: QA_ACTIONS[category],
+  };
+}
+
 export async function sendChatMessage(message) {
   // Short messages only, so a real question containing "how are you" still reaches the product answers.
   const isShort = message.trim().split(/\s+/).length <= 6;
@@ -462,6 +484,11 @@ export async function sendChatMessage(message) {
   }
 
   if (LOCATION_INTENT.test(message)) return locationReply(message);
+  // Brochure requests keep their own reply, which has the download buttons.
+  const qa = !BROCHURE_INTENT.test(message) && findQaAnswer(message);
+  // A specification question ("moisture of whole egg powder") must not get a
+  // general answer just because the rest of the wording is close.
+  if (qa && (!TECHNICAL_INTENT.test(message) || qa.questions.some((q) => TECHNICAL_INTENT.test(q)))) return qaReply(qa);
   if (PROTEIN_INTENT.test(message) && !PROTEIN_VALUE_INTENT.test(message)) return proteinReply();
   if (EASY_USE_INTENT.test(message) && !TECHNICAL_INTENT.test(message)) return easyUseReply();
   const byFunction = functionReply(message);

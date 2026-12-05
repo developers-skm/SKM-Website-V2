@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import JourneyStrip from '../../components/Journey/JourneyStrip';
 import products, { getProductById } from '../../data/products';
+import { formatDate } from './components/dateUtils';
 
 // Section 5 - Confirmation screen (brief §5): Enquiry reference number,
 // Requirement summary, Expected next step, Relevant product or resource
@@ -47,7 +48,7 @@ function buildSummaryText({ formData, sampleProducts, singleProduct, referenceNu
   if (formData.quantity) lines.push(`Estimated Volume: ${formData.quantity}`);
   if (formData.packaging) lines.push(`Packaging: ${formData.packaging}`);
   if (formData.country) lines.push(`Destination Country: ${formData.country}`);
-  if (formData.deliveryDate) lines.push(`Required Delivery: ${formData.deliveryDate}`);
+  if (formData.deliveryDate) lines.push(`Required Delivery: ${formatDate(formData.deliveryDate)}`);
   lines.push('');
   lines.push(`Name: ${[formData.firstName, formData.lastName].filter(Boolean).join(' ')}`);
   if (formData.company) lines.push(`Company: ${formData.company}`);

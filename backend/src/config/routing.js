@@ -29,6 +29,9 @@ const PRODUCTS = {
   egg_albumen_liquid: { title: 'Egg Albumen Liquid', category: PRODUCT_CATEGORY.LIQUID },
   speciality_egg_liquids: { title: 'Speciality Liquid Blends', category: PRODUCT_CATEGORY.OTHER },
   egg_white_cube: { title: 'Egg White Cube', category: PRODUCT_CATEGORY.OTHER },
+  eggpro_life: { title: 'EggPro LIFE', category: PRODUCT_CATEGORY.OTHER },
+  eggpro_sports: { title: 'EggPro SPORTS+', category: PRODUCT_CATEGORY.OTHER },
+  eggpro_albumen: { title: 'SKM Egg Albumen Powder', category: PRODUCT_CATEGORY.OTHER },
   customised_mix: { title: 'Customised Mix', category: PRODUCT_CATEGORY.OTHER },
   customised_packages: { title: 'Customised Packaging', category: PRODUCT_CATEGORY.OTHER },
 };

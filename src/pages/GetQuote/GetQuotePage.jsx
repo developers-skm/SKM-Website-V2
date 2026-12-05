@@ -9,6 +9,7 @@ import ConfirmationScreen from './ConfirmationScreen';
 import submitQuote from './submitQuote';
 import EnquirySuccessDialog from '../../components/common/EnquirySuccessDialog';
 import newSubmissionId from '../../utils/submissionId';
+import { CONTACT_FIELDS, validateContactField } from './components/contactRules';
 
 // Section 2 - Guided form (brief §2). 4 steps, progressive disclosure —
 // only the current step's fields are shown, matching the brief's explicit
@@ -44,10 +45,6 @@ const INTENT_COPY = {
     description: "Tell us what you need - we'll route it to the right person.",
   },
 };
-
-const MESSAGE_MIN = 20;
-const MESSAGE_MAX = 2000;
-const PHONE_PATTERN = /^\+?[0-9]{7,15}$/;
 
 const initialFormData = {
   productId: '',
@@ -124,37 +121,10 @@ export default function GetQuotePage({ onPageChange, prefill }) {
       }
     }
     if (targetStep === 3) {
-      // Lengths mirror the server's validators (backend/src/routes/quote.js).
-      const first = formData.firstName.trim();
-      const last = formData.lastName.trim();
-      const company = formData.company.trim();
-      if (!first) e.firstName = 'First name is required.';
-      else if (first.length < 2 || first.length > 80) e.firstName = 'First name must be 2–80 characters.';
-      if (!last) e.lastName = 'Last name is required.';
-      else if (last.length < 2 || last.length > 80) e.lastName = 'Last name must be 2–80 characters.';
-      if (!company) e.company = 'Company name is required.';
-      else if (company.length < 2 || company.length > 120) e.company = 'Company name must be 2–120 characters.';
-      if (!formData.email.trim()) {
-        e.email = 'Email is required.';
-      } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email) || formData.email.length > 254) {
-        e.email = 'Enter a valid email address.';
-      }
-      if (formData.phone.trim()) {
-        const normalizedPhone = formData.phone.replace(/[\s-]/g, '');
-        if (!PHONE_PATTERN.test(normalizedPhone)) {
-          e.phone = 'Enter a valid phone number.';
-        }
-      } else {
-        e.phone = 'Phone number is required.';
-      }
-      const trimmedMessage = formData.message.trim();
-      if (!trimmedMessage) {
-        e.message = 'Please tell us about your requirement.';
-      } else if (trimmedMessage.length < MESSAGE_MIN) {
-        e.message = `Message must be at least ${MESSAGE_MIN} characters.`;
-      } else if (formData.message.length > MESSAGE_MAX) {
-        e.message = `Message must be under ${MESSAGE_MAX} characters.`;
-      }
+      CONTACT_FIELDS.forEach((name) => {
+        const message = validateContactField(name, formData[name]);
+        if (message) e[name] = message;
+      });
       if (!formData.consent) {
         e.consent = 'Please confirm consent to proceed.';
       }
@@ -200,10 +170,10 @@ export default function GetQuotePage({ onPageChange, prefill }) {
         packaging: formData.packaging || null,
         destination_country: formData.country || null,
         delivery_date: formData.deliveryDate || null,
-        first_name: formData.firstName,
-        last_name: formData.lastName,
+        first_name: formData.firstName.trim(),
+        last_name: formData.lastName.trim(),
         company: formData.company,
-        job_role: formData.jobRole || null,
+        job_role: formData.jobRole.trim() || null,
         email: formData.email.trim().toLowerCase(),
         phone: formData.phone.replace(/[\s-]/g, ''),
         message: formData.message.trim(),
@@ -305,6 +275,7 @@ export default function GetQuotePage({ onPageChange, prefill }) {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -16 }}
                 transition={{ duration: 0.25, ease: [0.25, 1, 0.5, 1] }}
+                className="bg-white rounded-[20px] border border-surface-200 shadow-[0_10px_40px_rgba(0,0,0,0.05)] p-5 sm:p-8"
               >
                 {step === 1 && <StepRequirement formData={formData} setFormData={setFormData} enquiryIntent={prefill?.enquiryIntent} />}
                 {step === 2 && <StepCommercialDetails formData={formData} setFormData={setFormData} errors={errors} enquiryIntent={prefill?.enquiryIntent} />}
@@ -327,7 +298,7 @@ export default function GetQuotePage({ onPageChange, prefill }) {
             )}
 
             {/* Nav buttons */}
-            <div className="flex items-center justify-between gap-4 pt-2 border-t border-[#eee]">
+            <div className="flex items-center justify-between gap-4 pt-2 border-t border-surface-200">
               <button
                 onClick={goBack}
                 disabled={step === 1}

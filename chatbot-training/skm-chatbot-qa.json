@@ -1,0 +1,59 @@
+[
+  { "category": "Greeting", "questions": ["Hi", "Hello", "Good morning", "Vanakkam"], "answer": "Hello! I am EGGXA, your SKM Egg Products assistant. I can help with our egg powders and liquids, packaging, how to order, and our quality and traceability. What would you like to know?" },
+  { "category": "Greeting", "questions": ["Who are you?", "What is your name?", "Are you a bot?"], "answer": "I am EGGXA, the virtual assistant of SKM Egg Products. I answer questions about our products and company, and can point you to the right team." },
+  { "category": "Greeting", "questions": ["What can you do?", "How can you help me?", "What can I ask?"], "answer": "You can ask me about our products, packaging, ordering, quotes, quality, certifications, traceability, locations and careers." },
+  { "category": "Greeting", "questions": ["Thank you", "Thanks a lot", "Okay, great"], "answer": "You are welcome! Let me know if you need anything else about SKM egg products." },
+  { "category": "Greeting", "questions": ["Bye", "Goodbye", "See you"], "answer": "Goodbye! Thank you for visiting SKM Egg Products. Have a great day!" },
+
+  { "category": "Products", "questions": ["What products do you offer?", "Show me your product range", "What do you sell?"], "answer": "We offer egg powders (Whole Egg, Egg Yolk, Heat Stable Egg Yolk, Egg Albumen), liquid eggs (Whole Egg, Egg Yolk, Egg Albumen), speciality products (Speciality Liquid Blends, Egg White Cube, EggPro range) and customised solutions (Customised Mix, Customised Packaging)." },
+  { "category": "Products", "questions": ["What types of egg powder do you have?", "List your egg powders"], "answer": "Our egg powders are Whole Egg Powder, Egg Yolk Powder, Egg Yolk Powder - Heat Stable and Egg Albumen Powder." },
+  { "category": "Products", "questions": ["What liquid egg products do you have?", "Do you sell liquid eggs?"], "answer": "Yes. We supply Whole Egg Liquid, Egg Yolk Liquid and Egg Albumen Liquid, in chilled and frozen formats." },
+  { "category": "Products", "questions": ["What is whole egg powder?", "What is whole egg powder used for?"], "answer": "It is pasteurised spray-dried whole egg powder for bakery, noodles and mayonnaise applications." },
+  { "category": "Products", "questions": ["What is egg yolk powder?", "What is egg yolk powder used for?"], "answer": "It is pasteurised spray-dried egg yolk powder with excellent emulsifying properties and natural colour, ideal for mayonnaise, dressings and dessert applications." },
+  { "category": "Products", "questions": ["Do you have heat stable egg yolk powder?", "Which yolk powder is good for hot-process mayonnaise?"], "answer": "Yes. Egg Yolk Powder - Heat Stable is a modified yolk powder that maintains its emulsifying stability in hot-process mayonnaise and sauces." },
+  { "category": "Products", "questions": ["What is egg albumen powder?", "Do you have egg white powder?"], "answer": "Egg Albumen Powder is dried egg white with strong gelling and whipping performance, for surimi, sausages, meringues and confectionery." },
+  { "category": "Products", "questions": ["What is whole egg liquid?", "Is liquid whole egg available frozen?"], "answer": "Whole Egg Liquid is a pasteurised blend of yolk and white for industrial bakeries and ready-meal recipes, available chilled and frozen." },
+  { "category": "Products", "questions": ["Do you have salted egg yolk liquid?", "What is egg yolk liquid used for?"], "answer": "Egg Yolk Liquid is pasteurised and available in plain and salted variants, for mayonnaise, dressings and hot-filled sauces, in chilled and frozen formats." },
+  { "category": "Products", "questions": ["Do you have liquid egg white?", "What is egg albumen liquid used for?"], "answer": "Yes. Egg Albumen Liquid is pasteurised liquid egg white for health foods, sports nutrition, beverages and bakery, available chilled and frozen." },
+  { "category": "Products", "questions": ["Can you make a custom liquid egg blend?", "What are speciality liquid blends?"], "answer": "Speciality Liquid Blends are custom liquid egg blends with salt, sugar or other ingredients added to meet your recipe." },
+  { "category": "Products", "questions": ["What is egg white cube?", "Do you have a ready to use egg product?"], "answer": "Egg White Cube is cooked, diced egg white with zero cholesterol and high protein, for salads, patties, cooked dishes and ready-to-eat foods." },
+  { "category": "Products", "questions": ["What is EggPro LIFE?"], "answer": "EggPro LIFE is an instant protein drink mix made with Egg Albumen Powder and Skimmed Milk Powder." },
+  { "category": "Products", "questions": ["What is EggPro SPORTS+?", "Do you have a sports protein drink?"], "answer": "EggPro SPORTS+ is an instant protein drink mix made with Egg Albumen Powder, Skimmed Milk Powder and Whey Powder." },
+  { "category": "Products", "questions": ["Can you customise a powder mix?", "Do you make custom egg formulations?"], "answer": "Yes. Customised Mix is an egg powder formulation blended with salt, sugar and other ingredients to match your recipe." },
+
+  { "category": "Applications", "questions": ["Which product is good for cakes and bakery?", "What should I use for bakery?"], "answer": "Whole Egg Powder and Whole Egg Liquid are suited to bakery. For whipping, such as meringues and sponges, look at Egg Albumen Powder." },
+  { "category": "Applications", "questions": ["Which product is good for mayonnaise?", "What do I use for salad dressing?"], "answer": "Egg Yolk Powder and Egg Yolk Liquid are suited to mayonnaise and dressings. For hot-process mayonnaise, choose Egg Yolk Powder - Heat Stable." },
+  { "category": "Applications", "questions": ["Which product is good for meat and surimi?", "What gives gel strength in sausages?"], "answer": "Egg Albumen Powder gives gelling performance for surimi, sausages and restructured meat or seafood." },
+  { "category": "Applications", "questions": ["Which egg product is high in protein?"], "answer": "Our egg white range is the best fit: Egg Albumen Powder, Egg Albumen Liquid and Egg White Cube." },
+
+  { "category": "Packaging", "questions": ["What packaging do you offer for egg powder?", "What are the powder pack sizes?"], "answer": "Egg powders come in a 10 kg kraft paper bag, or 20 kg and 25 kg corrugated boxes." },
+  { "category": "Packaging", "questions": ["What packaging is available for liquid eggs?", "What are the liquid pack sizes?"], "answer": "Liquid eggs come in Bag-in-Box (5 L, 10 L, 20 L) and Tetra Pack (250 mL, 500 mL, 1000 mL). 1000 L is available on request." },
+  { "category": "Packaging", "questions": ["What sizes is egg white cube sold in?"], "answer": "Egg White Cube is available in 100 g, 200 g and 500 g packs." },
+  { "category": "Storage", "questions": ["How should liquid egg be stored?", "What temperature for frozen egg?"], "answer": "Chilled liquid egg products are stored and transported at 0°C to 4°C. Frozen products are kept at -18°C or below." },
+  { "category": "Technical", "questions": ["What is the shelf life?", "What is the protein percentage?", "Can you share the specification values?"], "answer": "Values depend on the product and grade. Please ask our technical team through the Get Quote form, and mention your intended use." },
+  { "category": "Technical", "questions": ["Can I get a technical data sheet or brochure?", "Where is the product flyer?"], "answer": "Product detail flyers can be downloaded from several product pages. For other products, request them through the Get Quote form." },
+
+  { "category": "Ordering", "questions": ["How do I place an order?", "How can I buy your products?"], "answer": "Fill in the Get Quote form: choose the product, add commercial details and your contact details, then review and submit. There is no online checkout; the sales team confirms your order." },
+  { "category": "Ordering", "questions": ["What is the price?", "Can I get a quotation?"], "answer": "Pricing depends on product, quantity and destination. Please submit the Get Quote form and our team will reply within 24 hours." },
+  { "category": "Ordering", "questions": ["Can I get a sample?", "How do I request a sample?"], "answer": "Yes. Request a sample through the Get Quote form and tell us the product, your application and your country." },
+  { "category": "Export", "questions": ["Which countries do you export to?", "Do you ship outside India?"], "answer": "SKM serves more than 30 countries. Select your destination in the Get Quote form, or choose 'Other / Not Listed'." },
+
+  { "category": "Quality", "questions": ["What certifications do you have?", "Are you certified?"], "answer": "Our certifications include FSSAI, Export Inspection Council, BRC Food Certified, ISO 22000, ISO/IEC 17025, Halal (BPJPH and JUHF) and KLBD Kosher." },
+  { "category": "Quality", "questions": ["Are your products Halal or Kosher?"], "answer": "SKM holds Halal (BPJPH and JUHF) and KLBD Kosher certifications. Please confirm coverage for a specific product with our team." },
+  { "category": "Quality", "questions": ["Do you have your own testing laboratory?", "How do you test quality?"], "answer": "Yes. Our laboratory has been ISO 17025-accredited since 2006 and carries out physicochemical, microbiological and residue analyses." },
+  { "category": "Quality", "questions": ["How does traceability work?", "Can you trace products back to the farm?"], "answer": "Traceability covers six stages: Feed Mill, Farm, Processing, QA and Lab Testing, Packaging and Dispatch, and Egg Export. Lot codes, batch identification and destination details are recorded digitally." },
+  { "category": "Company", "questions": ["Do you have your own farms?", "How many layers do you have?"], "answer": "Yes. Our ISO 22000-certified integrated farms house 2.4 million layers and produce 164 million eggs a year." },
+  { "category": "Company", "questions": ["How many eggs do you process per day?", "What is your processing capacity?"], "answer": "About 2 million eggs are processed per day." },
+  { "category": "Company", "questions": ["Do you make your own feed?"], "answer": "Yes. Our in-house feed mill screens ingredients for mycotoxins, pesticide residues and antibiotic contamination before formulation." },
+
+  { "category": "Contact", "questions": ["Where is your office?", "What is the corporate office address?"], "answer": "Corporate Office: 133, 133/1, Gandhiji Road, Erode, Tamil Nadu - 638001. Phone: 0424-2268391." },
+  { "category": "Contact", "questions": ["Where is your factory?", "What is the processing factory address?"], "answer": "Processing Factory: 20th km, Erode - Karur Road, Punjai Kilambadi Village, Cholangapalayam, Kodumudi block, Erode, Tamil Nadu - 638154. Phone: 0424-2351532." },
+  { "category": "Contact", "questions": ["What are your working hours?", "When can I call?"], "answer": "You can call Monday to Saturday, 9:00 AM to 6:00 PM IST." },
+
+  { "category": "Careers", "questions": ["How do I apply for a job?"], "answer": "Browse the current opportunities, select a role, click 'Apply for This Position', complete the form and upload your resume." },
+  { "category": "Careers", "questions": ["Can freshers apply?"], "answer": "Yes. Fresh graduates are welcome, and you can also submit your profile to our Talent Community." },
+  { "category": "Careers", "questions": ["Which resume formats are accepted?"], "answer": "PDF, DOC and DOCX files up to 5 MB." },
+  { "category": "Careers", "questions": ["How will I know my application status?"], "answer": "You receive a reference code on submission, and shortlisted candidates are contacted directly." },
+
+  { "category": "Fallback", "questions": ["(anything the bot cannot answer)"], "answer": "I am not able to answer that one here. Please use the Contact Us page or the Get Quote form and our team will help you." }
+]

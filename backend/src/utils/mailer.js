@@ -180,7 +180,7 @@ async function sendQuoteEmail(payload) {
     html: buildEmailHtml({
       heading: `New ${intentLabel} Enquiry`,
       rows: [
-        ['Customer Name', `${payload.first_name} ${payload.last_name}`],
+        ['Customer Name', [payload.first_name, payload.last_name].filter(Boolean).join(' ')],
         ['Company Name', payload.company],
         ['Email Address', payload.email],
         ['Phone Number', payload.phone],

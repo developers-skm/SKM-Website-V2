@@ -1,7 +1,8 @@
 import { motion } from 'framer-motion';
 import products, { PRODUCT_CATEGORIES } from '../../../data/products';
 import { getApplicationById } from '../../../data/applications';
-import { Field, selectClass } from '../../../components/common/FormField';
+import { Field } from '../../../components/common/FormField';
+import SelectMenu from '../components/SelectMenu';
 import { containerVariants, itemVariants } from '../../../utils/animationVariants';
 
 // Step 1 - Requirement (brief §2, Step 1): Product or application,
@@ -42,8 +43,8 @@ export default function StepRequirement({ formData, setFormData, enquiryIntent }
   const recommendedIds = new Set(application?.matchedProductIds ?? []);
   const isSampleCart = enquiryIntent === 'sample-or-documents';
 
-  const handleFunctionalChange = (e) => {
-    setFormData((prev) => ({ ...prev, functionalRequirement: e.target.value }));
+  const handleFunctionalChange = (value) => {
+    setFormData((prev) => ({ ...prev, functionalRequirement: value }));
   };
 
   const handleProductTypeChange = (value) => {
@@ -94,7 +95,7 @@ export default function StepRequirement({ formData, setFormData, enquiryIntent }
               onClick={() =>
                 isSampleCart
                   ? toggleSampleProduct(product.id)
-                  : setFormData((prev) => ({ ...prev, productId: product.id }))
+                  : setFormData((prev) => ({ ...prev, productId: product.id, packaging: prev.productId === product.id ? prev.packaging : '' }))
               }
               aria-pressed={isSampleCart ? isSelected : undefined}
               className={`group relative flex items-center gap-3 text-left p-3 rounded-[12px] border transition-all duration-200 cursor-pointer focus:outline-none ${
@@ -139,16 +140,17 @@ export default function StepRequirement({ formData, setFormData, enquiryIntent }
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
         <Field label="Functional Requirement">
-          <select value={formData.functionalRequirement} onChange={handleFunctionalChange} className={selectClass}>
-            <option value="">— Select if relevant —</option>
-            {FUNCTIONAL_REQUIREMENTS.map((req) => (
-              <option key={req} value={req}>{req}</option>
-            ))}
-          </select>
+          <SelectMenu
+            ariaLabel="Functional Requirement"
+            placeholder="Select if relevant"
+            value={formData.functionalRequirement}
+            onChange={handleFunctionalChange}
+            options={FUNCTIONAL_REQUIREMENTS.map((value) => ({ value, label: value }))}
+          />
         </Field>
 
         <Field label="Standard or Custom Product">
-          <div className="flex items-center gap-2 pt-1">
+          <div className="flex items-center gap-2">
             {[
               { value: 'standard', label: 'Standard' },
               { value: PRODUCT_CATEGORIES.CUSTOMIZED, label: 'Custom' },
@@ -158,7 +160,7 @@ export default function StepRequirement({ formData, setFormData, enquiryIntent }
                 type="button"
                 onClick={() => handleProductTypeChange(opt.value)}
                 aria-pressed={formData.productType === opt.value}
-                className={`flex-1 min-h-[44px] sm:min-h-[38px] px-3 py-2 rounded-full border font-body text-[12.5px] font-semibold transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 ${
+                className={`flex-1 min-h-[48px] px-3 py-2 rounded-full border font-body text-[12.5px] font-semibold transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 ${
                   formData.productType === opt.value
                     ? 'bg-brand-600 border-brand-600 text-white'
                     : 'bg-white border-surface-300 text-surface-600 hover:border-brand-600/50'

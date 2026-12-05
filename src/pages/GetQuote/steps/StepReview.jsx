@@ -1,4 +1,5 @@
 import products, { getProductById } from '../../../data/products';
+import { formatDate } from '../components/dateUtils';
 
 // Step 4 - Review and submit (brief §2, Step 4). Shows exactly what was
 // entered in Steps 1–3 - real form state, nothing invented - so the
@@ -49,7 +50,7 @@ export default function StepReview({ formData }) {
         />
         <ReviewRow label="Packaging" value={formData.packaging} />
         <ReviewRow label="Destination Country" value={formData.country} />
-        <ReviewRow label="Required Delivery" value={formData.deliveryDate} />
+        <ReviewRow label="Required Delivery" value={formatDate(formData.deliveryDate)} />
         <ReviewRow label="Name" value={[formData.firstName, formData.lastName].filter(Boolean).join(' ')} />
         <ReviewRow label="Company" value={formData.company} />
         <ReviewRow label="Job Role" value={formData.jobRole} />

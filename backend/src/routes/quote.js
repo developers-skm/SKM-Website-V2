@@ -7,6 +7,7 @@ const { isValidCountry, getProduct } = require('../config/routing');
 
 const router = express.Router();
 
+const NAME_PATTERN = /^[\p{L}\p{M} .'’-]+$/u;
 const VALID_ENQUIRY_INTENTS = ['product-recommendation', 'sample-or-documents', 'price-quotation', 'general'];
 const PHONE_PATTERN = /^\+?[0-9]{7,15}$/;
 
@@ -28,10 +29,15 @@ const validators = [
     if (value) throw new Error('Invalid submission.');
     return true;
   }),
+  // Name and job role rules mirror src/pages/GetQuote/components/contactRules.js.
   body('first_name').trim().notEmpty().withMessage('First name is required.')
-    .isLength({ min: 2, max: 80 }).withMessage('First name must be 2–80 characters.'),
-  body('last_name').trim().notEmpty().withMessage('Last name is required.')
-    .isLength({ min: 2, max: 80 }).withMessage('Last name must be 2–80 characters.'),
+    .isLength({ min: 2, max: 20 }).withMessage('First name must be 2–20 characters.')
+    .matches(NAME_PATTERN).withMessage('First name can contain letters only.'),
+  body('last_name').optional({ nullable: true, checkFalsy: true }).trim()
+    .isLength({ max: 20 }).withMessage('Last name must be 20 characters or fewer.')
+    .if((value) => value).matches(NAME_PATTERN).withMessage('Last name can contain letters only.'),
+  body('job_role').optional({ nullable: true, checkFalsy: true }).trim()
+    .isLength({ max: 20 }).withMessage('Job role must be 20 characters or fewer.'),
   body('company').trim().notEmpty().withMessage('Company name is required.')
     .isLength({ min: 2, max: 120 }).withMessage('Company name must be 2–120 characters.'),
   body('email').trim().isEmail().withMessage('A valid email is required.')
@@ -89,7 +95,7 @@ router.post('/submit', quoteSubmitLimiter, express.json(), dedupe, validators, a
       destination_country: req.body.destination_country || null,
       delivery_date: req.body.delivery_date || null,
       first_name: req.body.first_name,
-      last_name: req.body.last_name,
+      last_name: (req.body.last_name || '').trim(),
       company: req.body.company,
       job_role: req.body.job_role || null,
       email: req.body.email,

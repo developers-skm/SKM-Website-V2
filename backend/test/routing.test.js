@@ -168,6 +168,25 @@ test('invalid or missing data is rejected and sends no email', async () => {
   assert.equal(sent.length, 0);
 });
 
+test('quote: last name is optional', async () => {
+  for (const last_name of ['', undefined, 'K']) {
+    sent.length = 0;
+    const res = await post('/api/v1/quote/submit', quote({ last_name }));
+    assert.equal(res.status, 201);
+    assert.ok(!sent[0].html.includes('undefined'));
+  }
+});
+
+test('quote: contact field rules', async () => {
+  for (const over of [{ first_name: 'A' }, { first_name: 'x'.repeat(21) }, { first_name: 'John3' },
+    { last_name: 'x'.repeat(21) }, { job_role: 'x'.repeat(21) }, { email: 'john.gmail.com' }]) {
+    assert.equal((await post('/api/v1/quote/submit', quote(over))).status, 400, JSON.stringify(over));
+  }
+  assert.equal(sent.length, 0);
+  const ok = await post('/api/v1/quote/submit', quote({ first_name: "Zoë", last_name: "O'Brien-Smith Jr." }));
+  assert.equal(ok.status, 201);
+});
+
 test('a repeated submission_id sends only one email', async () => {
   const body = quote();
   const [a, b] = await Promise.all([post('/api/v1/quote/submit', body), post('/api/v1/quote/submit', body)]);

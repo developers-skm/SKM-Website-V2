@@ -1,6 +1,7 @@
-import { Field, inputClass } from '../../../components/common/FormField';
-
-const MESSAGE_MAX = 2000;
+import { useState } from 'react';
+import { Field } from '../../../components/common/FormField';
+import { controlClass } from '../components/fieldStyles';
+import { CONTACT_FIELDS, LIMITS, validateContactField } from '../components/contactRules';
 
 // Step 3 - Contact details (brief §2, Step 3): Name, Company, Job role,
 // Business email, Phone, Message. Adds "Job role" as a new real field on
@@ -22,6 +23,17 @@ export default function StepContactDetails({ formData, setFormData, errors }) {
   };
 
   const messageLength = formData.message.length;
+
+  // A field is checked once the visitor leaves it (or presses Continue/Submit),
+  // and the message updates while they fix it.
+  const [touched, setTouched] = useState({});
+  const handleBlur = (e) => {
+    const { name } = e.target;
+    setTouched((prev) => ({ ...prev, [name]: true }));
+  };
+  const fieldErrors = Object.fromEntries(
+    CONTACT_FIELDS.map((name) => [name, touched[name] || errors[name] ? validateContactField(name, formData[name]) : '']),
+  );
 
   return (
     <div className="flex flex-col gap-6">
@@ -49,43 +61,44 @@ export default function StepContactDetails({ formData, setFormData, errors }) {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-        <Field label="First Name" required error={errors.firstName}>
-          <input type="text" name="firstName" autoComplete="given-name" value={formData.firstName} onChange={handleChange} className={inputClass(errors.firstName)} placeholder="First name" />
+        <Field label="First Name" required error={fieldErrors.firstName}>
+          <input type="text" name="firstName" onBlur={handleBlur} maxLength={LIMITS.firstName} autoComplete="given-name" value={formData.firstName} onChange={handleChange} className={controlClass(fieldErrors.firstName)} placeholder="First name" />
         </Field>
-        <Field label="Last Name" required error={errors.lastName}>
-          <input type="text" name="lastName" autoComplete="family-name" value={formData.lastName} onChange={handleChange} className={inputClass(errors.lastName)} placeholder="Last name" />
-        </Field>
-      </div>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-        <Field label="Company Name" required error={errors.company}>
-          <input type="text" name="company" autoComplete="organization" value={formData.company} onChange={handleChange} className={inputClass(errors.company)} placeholder="Enter company / business name" />
-        </Field>
-        <Field label="Job Role">
-          <input type="text" name="jobRole" autoComplete="organization-title" value={formData.jobRole} onChange={handleChange} className={inputClass(false)} placeholder="e.g. Procurement Manager" />
+        <Field label="Last Name" error={fieldErrors.lastName}>
+          <input type="text" name="lastName" onBlur={handleBlur} maxLength={LIMITS.lastName} autoComplete="family-name" value={formData.lastName} onChange={handleChange} className={controlClass(fieldErrors.lastName)} placeholder="Last name (optional)" />
         </Field>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-        <Field label="Business Email" required error={errors.email}>
-          <input type="email" name="email" autoComplete="email" value={formData.email} onChange={handleChange} className={inputClass(errors.email)} placeholder="name@company.com" />
+        <Field label="Company Name" required error={fieldErrors.company}>
+          <input type="text" name="company" onBlur={handleBlur} maxLength={LIMITS.company} autoComplete="organization" value={formData.company} onChange={handleChange} className={controlClass(fieldErrors.company)} placeholder="Enter company / business name" />
         </Field>
-        <Field label="Phone Number" required error={errors.phone}>
-          <input type="tel" name="phone" autoComplete="tel" value={formData.phone} onChange={handleChange} className={inputClass(errors.phone)} placeholder="+91 98765 43210" />
+        <Field label="Job Role" error={fieldErrors.jobRole}>
+          <input type="text" name="jobRole" onBlur={handleBlur} maxLength={LIMITS.jobRole} autoComplete="organization-title" value={formData.jobRole} onChange={handleChange} className={controlClass(fieldErrors.jobRole)} placeholder="e.g. Procurement Manager" />
         </Field>
       </div>
 
-      <Field label="Tell us about your requirement" required error={errors.message}>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <Field label="Business Email" required error={fieldErrors.email}>
+          <input type="email" name="email" onBlur={handleBlur} maxLength={LIMITS.email} autoComplete="email" value={formData.email} onChange={handleChange} className={controlClass(fieldErrors.email)} placeholder="name@company.com" />
+        </Field>
+        <Field label="Phone Number" required error={fieldErrors.phone}>
+          <input type="tel" name="phone" onBlur={handleBlur} maxLength={LIMITS.phone} autoComplete="tel" value={formData.phone} onChange={handleChange} className={controlClass(fieldErrors.phone)} placeholder="+91 98765 43210" />
+        </Field>
+      </div>
+
+      <Field label="Tell us about your requirement" required error={fieldErrors.message}>
         <textarea
           name="message"
+          onBlur={handleBlur}
           rows="4"
           value={formData.message}
           onChange={handleChange}
-          maxLength={MESSAGE_MAX}
-          className={`${inputClass(errors.message)} resize-none`}
+          maxLength={LIMITS.message}
+          className={`${controlClass(fieldErrors.message)} resize-none`}
           placeholder="Please provide product requirements, quantity, destination market, application or any other details that can help our team respond to you."
         />
-        <span className="font-body text-[11px] text-surface-400 self-end">{messageLength} / {MESSAGE_MAX}</span>
+        <span className="font-body text-[11px] text-surface-400 self-end">{messageLength} / {LIMITS.message}</span>
       </Field>
 
       <label className="flex items-start gap-2.5 cursor-pointer select-none">
