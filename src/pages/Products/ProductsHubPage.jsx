@@ -9,6 +9,10 @@ import { getBrochureUrl } from '../../data/brochureUrl';
 import useMediaQuery from '../../components/GlobalEvents/useMediaQuery';
 import CurvedDivider from '../../components/SectionContainer/CurvedDivider';
 import { EASE_PREMIUM, DURATION, fadeUp } from '../../utils/motionTokens';
+import EggProRangeImg from '../../assets/3. PRODUCTS/Speciality products/EggPro/eggpro-range.webp';
+
+// Combined photo shown once at the top of a grouped card.
+const GROUP_IMAGES = { EggPro: EggProRangeImg };
 
 const ProductListPdf = getBrochureUrl('Product List - SKM Egg Products Export India Limited.pdf');
 
@@ -414,20 +418,24 @@ function ProductFinder({ onPageChange }) {
                 <span className="font-body text-[11.5px] font-semibold uppercase tracking-[0.14em] text-gold-600">
                   {card.group}
                 </span>
+                {GROUP_IMAGES[card.group] && (
+                  <div className="w-full overflow-hidden rounded-[12px] bg-surface-50 p-4 sm:p-8">
+                    <img
+                      src={GROUP_IMAGES[card.group]}
+                      alt={`${card.group} product range`}
+                      width={1920}
+                      height={641}
+                      loading="lazy"
+                      className="block w-full max-w-[1100px] h-auto mx-auto"
+                    />
+                  </div>
+                )}
                 <div className={`grid grid-cols-1 gap-5 ${card.members.length > 1 ? 'sm:grid-cols-2' : ''} ${card.members.length > 2 ? 'lg:grid-cols-3' : ''}`}>
                   {card.members.map((product) => (
                     <div
                       key={product.id}
                       className="group relative flex flex-col gap-3.5 p-4 rounded-[12px] border border-surface-200/60 transition-[border-color,box-shadow,transform] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-gold-500/60 hover:shadow-[0_22px_44px_-18px_rgba(20,16,12,0.2)] focus-within:border-gold-500/60"
                     >
-                      <div className="w-full aspect-[4/3] overflow-hidden rounded-[9px] bg-surface-50">
-                        <img
-                          src={product.image}
-                          alt={product.title}
-                          loading="lazy"
-                          className="w-full h-full object-contain p-3 transition-transform duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]"
-                        />
-                      </div>
                       <div className="flex flex-col gap-1.5 min-w-0">
                         <span className="font-heading font-bold text-[16.5px] text-heading tracking-[-0.005em]">{product.title}</span>
                         <span className="font-body text-[13.5px] text-surface-500 leading-[1.55]">{product.shortDescription}</span>
