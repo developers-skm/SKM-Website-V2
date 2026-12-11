@@ -9,7 +9,7 @@ import HdpeBagImg from '../../assets/3. PRODUCTS/Customized Packages/Powder Prod
 import CartonBoxImg from '../../assets/3. PRODUCTS/Customized Packages/Powder Product secondary container - Carton Box.jpeg';
 
 // Import Assets - Paper Bag
-import PaperBagJpegImg from '../../assets/3. PRODUCTS/Customized Packages/Paper Bag.jpeg';
+import PaperBagJpegImg from '../../assets/3. PRODUCTS/Customized Packages/kraft-paper-bag-labelled.jpg';
 import PaperBagJpgImg from '../../assets/3. PRODUCTS/Customized Packages/Paper Bag.jpg';
 
 // Import Assets - Liquid LDPE Bag
@@ -49,7 +49,7 @@ const packagingData = [
       'Eco-friendly multi-wall kraft paper bag packaging for powder egg products. Designed for ease of handling, suitable for bakery and food-grade industrial dosing environments.',
     skus: ['10 Kg'],
     images: [
-      { src: PaperBagJpegImg, label: 'Kraft Paper Bag - Exterior View' },
+      { src: PaperBagJpegImg, label: 'Kraft Paper Bag - Exterior View', contain: true },
       { src: PaperBagJpgImg, label: 'Kraft Paper Bag - Detail View' },
     ],
     icon: (
@@ -242,7 +242,7 @@ export default function CustomizedPackagesPage({ onPageChange }) {
                         <img
                           src={img.src}
                           alt={img.label}
-                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 select-none"
+                          className={`w-full h-full ${img.contain ? 'object-contain' : 'object-cover'} transition-transform duration-500 group-hover:scale-105 select-none`}
                           loading="lazy"
                         />
                         {/* Metro "before" overlay - collapses upward on hover */}

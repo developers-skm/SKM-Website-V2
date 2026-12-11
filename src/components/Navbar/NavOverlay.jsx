@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, Fragment } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import SKMLogo from '../../assets/LOGO/Skm-Logo-1536x332.png';
+import menuBackground from '../../assets/images/nav-menu-eggs.jpg';
 import InternalLink from '../common/InternalLink';
 import MenuSection from './MenuSection';
 import SearchPanel from './SearchPanel';
@@ -123,8 +124,12 @@ export default function NavOverlay({ isOpen, onClose, activePage, onPageChange, 
             exit="exit"
             variants={reduceMotion ? { hidden: { opacity: 0 }, visible: { opacity: 1 }, exit: { opacity: 0 } } : cardVariants}
             transition={{ duration: reduceMotion ? 0.15 : 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed top-0 inset-x-0 z-[60] h-[90vh] sm:h-[80vh] lg:h-[70vh] bg-[#fbfaf8] rounded-b-[28px] shadow-[0_24px_60px_rgba(0,0,0,0.25)] flex flex-col overflow-hidden"
-            style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}
+            className="fixed top-0 inset-x-0 z-[60] h-[90vh] sm:h-[80vh] lg:h-[70vh] bg-[#fbfaf8] bg-cover bg-center rounded-b-[28px] shadow-[0_24px_60px_rgba(0,0,0,0.25)] flex flex-col overflow-hidden"
+            // The pale wash over the photo keeps the menu text readable.
+            style={{
+              paddingTop: 'env(safe-area-inset-top, 0px)',
+              backgroundImage: `linear-gradient(rgba(251,250,248,0.75), rgba(251,250,248,0.75)), url(${menuBackground})`,
+            }}
           >
             <OverlayBody
               key={openKey}

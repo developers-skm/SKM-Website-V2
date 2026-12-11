@@ -97,7 +97,7 @@ export default function Footer({ onPageChange }) {
 
       {/* Bottom bar */}
       <div className="border-t border-[#eee] bg-surface-50 relative z-10">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 py-4 flex flex-col lg:flex-row items-center justify-between gap-3">
 
           {/* Social icons */}
           <div className="flex items-center gap-2.5">
@@ -133,9 +133,14 @@ export default function Footer({ onPageChange }) {
             </a>
           </div>
 
-          <p className="font-body text-[12px] text-surface-500 tracking-wider uppercase text-center sm:text-right">
+          <p className="font-body text-[12px] text-surface-500 tracking-wider uppercase text-center">
             <span className="block sm:inline">SKM Egg Products &copy; 2026.</span>
             <span className="block sm:inline"> All rights reserved.</span>
+          </p>
+
+          {/* AI imagery disclaimer */}
+          <p className="font-body text-[12px] text-[#80868f] text-center lg:text-right">
+            Disclaimer: Some images on this website are AI-generated.
           </p>
         </div>
       </div>

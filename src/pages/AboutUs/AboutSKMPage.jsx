@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { motion, AnimatePresence, useReducedMotion, useScroll, useMotionValueEvent, useTransform } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import PageWrapper from '../../components/PageWrapper/PageWrapper';
 import InternalLink from '../../components/common/InternalLink';
 import ScrollFrameSequence from '../../components/common/ScrollFrameSequence';
@@ -139,28 +139,26 @@ function CompanyOverviewSection({ onPageChange }) {
 // Products Export India Limited.pdf, the same file used on the Resources
 // page). "Explore Our Products" routes to the real Products hub.
 
-// Section 3 - Company journey. Pinned scroll-driven "Excellence Journey": a
-// winding path climbs from the first trophy (2001) to the latest, and each
-// scroll step reveals the next trophy in sequence. Order and wording follow
-// the Excellence Journey graphic supplied by SKM.
+// Section 3 - Company journey. Static "Excellence Journey" picture: a winding
+// path runs from the first trophy (2001, top) down to the latest. Order, wording and
+// layout follow the Excellence Journey graphic supplied by SKM.
 const JOURNEY_MILESTONES = [
   { title: 'Silver Trophy - 2001', by: 'Bestowed by APEDA [Govt. of India]', color: '#E40A18' },
   { title: 'Best Export Performance Awards 2005-06', by: 'Bestowed by MEPZ (Madras Export Processing Zone)', color: '#E40A18' },
   { title: 'State Safety Award - 2007', by: 'Bestowed by Government of Tamil Nadu', color: '#E40A18' },
   { title: 'Manufacturing Excellence Silver 2006 & Gold 2007 & 08', by: 'Bestowed by Frost & Sullivan', color: '#E40A18' },
-  { title: 'Shri SKM Maeilanandhan receiving Padma Shree', by: 'Bestowed by Honourable President of India, Shri Pranab Mukherjee', color: '#E40A18', image: accoladePic8, crop: [544, 24, 12, 498, 310] },
-  { title: 'Export Excellence Award - 2012 & 13', by: 'Bestowed at MEPZ by Special Economic Zone - Chennai', color: '#E40A18', image: accoladePic6, crop: [675, 14, 6, 648, 346] },
-  { title: 'Golden Trophy 2011-2012 and 2012-2013', by: '"APEDA" Ministry of Commerce, Government of India', color: '#E40A18', image: accoladePic4, crop: [544, 14, 8, 508, 296] },
+  { title: 'Shri SKM Maeilanandhan receiving Padma Shree', by: 'Bestowed by Honourable President of India, Shri Pranab Mukherjee', color: '#E40A18', image: accoladePic8 },
+  { title: 'Export Excellence Award - 2012 & 13', by: 'Bestowed at MEPZ by Special Economic Zone - Chennai', color: '#E40A18', image: accoladePic6 },
+  { title: 'Golden Trophy 2011-2012 and 2012-2013', by: '"APEDA" Ministry of Commerce, Government of India', color: '#E40A18', image: accoladePic4 },
   { title: 'Hidden Gem Award 2014-15', by: 'Bestowed by TiECON at Chennai', color: '#E40A18' },
-  { title: '5 S Platinum Award 2015-16 & 2016-17', by: 'Bestowed by ABK AOTS - Tamil Nadu', color: '#E40A18', image: accoladePic3, crop: [665, 16, 8, 622, 392] },
+  { title: '5 S Platinum Award 2015-16 & 2016-17', by: 'Bestowed by ABK AOTS - Tamil Nadu', color: '#E40A18', image: accoladePic3 },
   { title: 'CII Award 2016-17 on Food Safety', by: 'Bestowed by CII', color: '#E40A18' },
   { title: 'Mondelez Quality and Food Safety Culture Awards 2021-2022', by: 'Bestowed by Mondelez', color: '#E40A18' },
   { title: 'National Client of the Year 2022', by: 'Bestowed by LMI Carpe Diem', color: '#E40A18' },
   { title: 'Shri SKM Maeilanandhan receiving Padma Bhushan - 2026', by: 'Bestowed by Honourable President of India, Smt. Droupadi Murmu', color: '#E40A18', image: '/gallery/award-padma-bhushan-2026.jpg' },
 ]
-  // `n` = the milestone's slot in the (oldest-first) trophy sprite sheet; shown newest-first.
-  .map((m, n) => ({ ...m, n }))
-  .reverse();
+  // `n` = the milestone's slot in the (oldest-first) trophy sprite sheet.
+  .map((m, n) => ({ ...m, n }));
 
 // Golden cut-out of milestone i's own trophy (see GOLD_BOXES), scaled to `height`.
 function Trophy({ i, height = 100 }) {
@@ -169,16 +167,10 @@ function Trophy({ i, height = 100 }) {
 }
 
 function CompanyJourneySection({ onPageChange }) {
-  const reduceMotion = useReducedMotion();
-
-  if (reduceMotion) {
-    return <MobileJourneyTimeline onPageChange={onPageChange} isReducedMotion />;
-  }
-
   return (
     <>
       <div className="hidden lg:block">
-        <DesktopJourneyTimeline onPageChange={onPageChange} />
+        <DesktopJourneyPicture onPageChange={onPageChange} />
       </div>
       <div className="lg:hidden">
         <MobileJourneyTimeline onPageChange={onPageChange} />
@@ -206,12 +198,6 @@ const GOLD_BOXES = [
   [1732, 218, 1847, 537],
   [1868, 134, 2035, 537],
 ];
-const GOLD_ROW = { y0: 100, vw: GOLD_SRC.w, vh: 520 }; // source-px window shown in the gallery row
-const TROPHY_SHORT = [
-  'Silver Trophy', 'Best Export', 'State Safety', 'Manufacturing', 'Padma Shree', 'Export Excellence', 'APEDA Golden',
-  'Hidden Gem', '5 S Platinum', 'CII Food Safety', 'Mondelez', 'Client of the Year', 'Padma Bhushan',
-];
-
 const goldBox = (i) => {
   const [a, b, c, d] = GOLD_BOXES[i];
   const x0 = a - 4;
@@ -232,351 +218,84 @@ const goldTrophyStyle = (i) => {
   };
 };
 
-// The Accolades photo for a milestone. The PNGs ship with a pale frame baked
-// in, so `crop` = [fullWidth, x, y, w, h] (source px) trims it off. Milestones
-// with no photo show a large faint step number (path view) or nothing.
-function JourneyPhoto({ m, i, alignLeft = true, maxH, showPlaceholder = true }) {
-  if (!m.image) {
-    if (!showPlaceholder) return null;
-    return (
-      <span
-        className={`block font-heading font-bold leading-none select-none ${alignLeft ? 'text-left' : 'text-right'}`}
-        style={{ color: m.color, opacity: 0.14, fontSize: 160 }}
-        aria-hidden="true"
-      >
-        {String(i + 1).padStart(2, '0')}
-      </span>
-    );
-  }
-  const ratio = m.crop ? m.crop[3] / m.crop[4] : 544 / 340;
-  return (
-    <div
-      className="w-full overflow-hidden rounded-2xl shadow-[0_14px_40px_rgba(0,0,0,0.18)]"
-      style={{ aspectRatio: String(ratio), ...(maxH ? { width: `min(100%, ${Math.round(maxH * ratio)}px)` } : null) }}
-    >
-      <img
-        src={m.image}
-        alt={m.title}
-        className="block object-cover"
-        style={
-          m.crop
-            ? {
-                width: `${(m.crop[0] / m.crop[3]) * 100}%`,
-                maxWidth: 'none',
-                marginLeft: `${(-m.crop[1] / m.crop[3]) * 100}%`,
-                marginTop: `${(-m.crop[2] / m.crop[3]) * 100}%`,
-              }
-            : { width: '100%', height: '100%' }
-        }
-      />
-    </div>
-  );
-}
+// Desktop picture geometry. Both arrays are indexed oldest-first (m.n).
+// JOURNEY_X is each marker's horizontal position (% of width), tracing the S.
+const JOURNEY_X = [32, 40, 48, 55, 60, 52, 42, 36, 42, 50, 56, 62, 66];
+const JOURNEY_TEXT_LEFT = new Set([0, 1, 2, 3, 7, 8, 9, 10, 11, 12]); // the rest sit right of the path
+const JOURNEY_STEP = 96; // vertical gap between markers, px
+const JOURNEY_TOP = 80; // room above the first marker for its trophy
 
-// Desktop / large-viewport - pinned scroll-driven timeline. One long winding
-// "S" path links every trophy; the camera follows the path and holds on each
-// trophy for one scroll step, showing its trophy, text and Accolades photo at
-// full size. After the last trophy the view crossfades to a wide horizontal
-// overview of all of them. Hidden below lg so mobile never gets a forced
-// sticky layout (same pattern as JourneyScrollSection/HomeJourney).
-const SCENES_END = 0.86; // scroll progress where the path reaches the last trophy
-
-function DesktopJourneyTimeline({ onPageChange }) {
-  const [count, setCount] = useState(1);
-  const [selected, setSelected] = useState(null);
-  const containerRef = useRef(null);
-  const reduceMotion = useReducedMotion();
+function DesktopJourneyPicture({ onPageChange }) {
   const total = JOURNEY_MILESTONES.length;
+  const height = JOURNEY_TOP + (total - 1) * JOURNEY_STEP + 80;
+  const markerY = (n) => JOURNEY_TOP + n * JOURNEY_STEP;
 
-  // Stage geometry (px). STEP matches the visible height so exactly one
-  // trophy fills the view at a time.
-  const AREA_OFFSET = 150; // header height reserved above the stage
-  const [viewH] = useState(() => Math.max(420, (typeof window === 'undefined' ? 700 : window.innerHeight) - AREA_OFFSET));
-  const W = 1200;
-  const STEP = viewH;
-  const PAD = viewH / 2;
-  const H = PAD * 2 + (total - 1) * STEP;
-  const SWAY = 100; // how far each trophy sits left/right of centre (the S)
-  const TEXT_W = 400;
-  const PHOTO_W = Math.min(600, Math.round((viewH - 40) * (544 / 340))); // as large as the view allows
-
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ['start start', 'end end'],
-  });
-
-  const nodeY = (i) => H - PAD - i * STEP;
-  const nodeX = (i) => W / 2 + (i % 2 === 0 ? -SWAY : SWAY);
-
-  // One trophy per scroll step: each segment glides to the next trophy, then holds on it.
-  const rawDrawn = useTransform(scrollYProgress, [0, SCENES_END], [0, 1], { clamp: true });
-  const drawn = useTransform(rawDrawn, (v) => {
-    const t = v * (total - 1);
-    const k = Math.min(Math.floor(t + 1e-6), total - 2);
-    const s = Math.min(1, Math.max(0, (t - k - 0.15) / 0.5));
-    const eased = s * s * (3 - 2 * s);
-    return v >= 1 ? 1 : (k + eased) / (total - 1);
-  });
-  const dashOffset = useTransform(drawn, (v) => 1 - v);
-
-  // Keep the path front in the middle of the visible area.
-  const cameraY = useTransform(drawn, (v) => viewH * 0.5 + 20 - nodeY(v * (total - 1)));
-
-  // Trophy i is revealed as the path front arrives at it.
-  useMotionValueEvent(drawn, 'change', (v) => {
-    setCount(Math.min(total, Math.floor(v * (total - 1) + 0.08) + 1));
-  });
-
-  const pathD = JOURNEY_MILESTONES.reduce((d, _, i) => {
-    if (i === 0) return `M${nodeX(0)} ${nodeY(0)}`;
-    return `${d} C${nodeX(i - 1)} ${nodeY(i - 1) - STEP / 2} ${nodeX(i)} ${nodeY(i) + STEP / 2} ${nodeX(i)} ${nodeY(i)}`;
+  // The path is drawn in a 100-wide box and stretched to the picture's width.
+  const pathD = JOURNEY_X.reduce((d, x, n) => {
+    if (n === 0) return `M${x} ${markerY(0)}`;
+    const prev = JOURNEY_X[n - 1];
+    const prevSlope = n > 1 ? (x - JOURNEY_X[n - 2]) / 2 : x - prev;
+    const slope = n < total - 1 ? (JOURNEY_X[n + 1] - prev) / 2 : x - prev;
+    return `${d} C${prev + prevSlope / 3} ${markerY(n - 1) + JOURNEY_STEP / 3} ${x - slope / 3} ${markerY(n) - JOURNEY_STEP / 3} ${x} ${markerY(n)}`;
   }, '');
 
-  // Crossfade from the path to the horizontal overview at the end.
-  const overview = useTransform(scrollYProgress, [SCENES_END + 0.02, 0.99], [0, 1], { clamp: true });
-  const stageOpacity = useTransform(overview, [0, 0.4], [1, 0]);
-  const overviewOpacity = useTransform(overview, [0.4, 1], [0, 1]);
-  const overviewPointer = useTransform(overview, (o) => (o > 0.5 ? 'auto' : 'none'));
-
-  // Golden trophy collection: reset the selection when scrolling back up out of it.
-  useMotionValueEvent(overview, 'change', (o) => {
-    if (o < 0.3) setSelected(null);
-  });
-
   return (
-    <section ref={containerRef} className="relative w-full h-[1300vh]">
-      <div className="sticky top-0 h-screen w-full flex flex-col justify-center bg-page overflow-hidden py-6">
-        <div className="mx-auto max-w-[1440px] w-full px-4 sm:px-6 lg:px-8 flex flex-col gap-4">
-          <div className="flex items-end gap-6 lg:gap-8">
-            <div className="flex flex-col gap-2">
-              <span className="section-label">Our History</span>
-              <h2 className="font-heading font-bold text-[30px] sm:text-[44px] lg:text-[50px] leading-[1.1] lg:leading-[1.05] text-heading tracking-tight m-0">
-                Company Journey
-              </h2>
-            </div>
-            <InternalLink
-              route="accolades"
-              onPageChange={onPageChange}
-              className="inline-flex items-center gap-2.5 min-h-[42px] px-6 py-2.5 rounded-full bg-brand-600 hover:bg-brand-700 text-white font-heading font-bold text-[12.5px] uppercase tracking-[0.04em] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 flex-shrink-0"
-            >
-              Explore Our History
-            </InternalLink>
+    <section className="relative w-full bg-page py-[60px]">
+      <div className="mx-auto max-w-[1440px] w-full px-4 sm:px-6 lg:px-8 flex flex-col gap-6">
+        <div className="flex items-end gap-8">
+          <div className="flex flex-col gap-2">
+            <span className="section-label">Our History</span>
+            <h2 className="font-heading font-bold text-[50px] leading-[1.05] text-heading tracking-tight m-0">
+              Company Journey
+            </h2>
           </div>
-
-          <div
-            className="relative w-full overflow-hidden"
-            style={{
-              height: viewH,
-              WebkitMaskImage: 'linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent)',
-              maskImage: 'linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent)',
-            }}
+          <InternalLink
+            route="accolades"
+            onPageChange={onPageChange}
+            className="inline-flex items-center gap-2.5 min-h-[42px] px-6 py-2.5 rounded-full bg-brand-600 hover:bg-brand-700 text-white font-heading font-bold text-[12.5px] uppercase tracking-[0.04em] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 flex-shrink-0"
           >
-            <motion.div className="absolute inset-0" style={{ opacity: stageOpacity }}>
-              <motion.div
-                className="absolute top-0"
-                style={{ width: W, height: H, left: `calc(50% - ${W / 2}px)`, y: cameraY }}
-              >
-                <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} className="absolute inset-0" aria-hidden="true">
-                  <defs>
-                    <mask id="journey-path-mask" maskUnits="userSpaceOnUse" x="0" y="0" width={W} height={H}>
-                      <motion.path
-                        d={pathD}
-                        pathLength="1"
-                        stroke="#fff"
-                        strokeWidth="10"
-                        fill="none"
-                        strokeDasharray="1"
-                        style={{ strokeDashoffset: dashOffset }}
-                      />
-                    </mask>
-                  </defs>
-                  <path d={pathD} fill="none" stroke="#cfcfcf" strokeWidth="2.5" strokeDasharray="10 10" opacity="0.6" />
-                  <path d={pathD} fill="none" stroke="#e40a18" strokeWidth="3.5" strokeDasharray="10 10" mask="url(#journey-path-mask)" />
-                </svg>
+            Explore Our History
+          </InternalLink>
+        </div>
 
-                {JOURNEY_MILESTONES.map((m, i) => {
-                  const x = nodeX(i);
-                  const y = nodeY(i);
-                  const visible = i < count;
-                  const left = i % 2 === 0; // text on the left, photo on the right, then alternate
-                  const cy = y - 20; // text/photo centre line
-                  return (
-                    <div key={m.title}>
-                      <motion.div
-                        className="absolute flex flex-col items-center"
-                        style={{ left: x - 48, top: y - 123, width: 96 }}
-                        initial={false}
-                        animate={visible ? { opacity: 1, scale: 1, y: 0 } : { opacity: 0, scale: 0.4, y: 16 }}
-                        transition={{ type: 'spring', stiffness: 320, damping: 20 }}
-                      >
-                        <Trophy i={m.n} height={112} />
-                        <span
-                          className="block w-[22px] h-[22px] rounded-full bg-white mt-1.5"
-                          style={{ border: `4px solid ${m.color}` }}
-                        />
-                      </motion.div>
+        <div className="relative w-full" style={{ height }}>
+          <svg
+            className="absolute inset-0 w-full h-full"
+            viewBox={`0 0 100 ${height}`}
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path d={pathD} fill="none" stroke="#a8a8a8" strokeWidth="2" strokeDasharray="8 8" vectorEffect="non-scaling-stroke" />
+          </svg>
 
-                      <motion.div
-                        className={`absolute ${left ? 'text-right' : 'text-left'}`}
-                        style={{
-                          top: cy,
-                          width: TEXT_W,
-                          y: '-50%',
-                          ...(left ? { left: x - 80 - TEXT_W } : { left: x + 80 }),
-                        }}
-                        initial={false}
-                        animate={visible ? { opacity: 1, x: 0 } : { opacity: 0, x: reduceMotion ? 0 : left ? 30 : -30 }}
-                        transition={{ duration: reduceMotion ? 0.01 : 0.55, ease: EASE_PREMIUM }}
-                      >
-                        <p className="font-heading font-bold text-[32px] leading-[1.2] m-0" style={{ color: m.color }}>
-                          {m.title}
-                        </p>
-                        <p className="font-body text-[19px] text-surface-500 leading-[1.45] m-0 mt-3">{m.by}</p>
-                      </motion.div>
-
-                      <motion.div
-                        className="absolute"
-                        style={{
-                          top: cy,
-                          width: PHOTO_W,
-                          y: '-50%',
-                          ...(left ? { left: x + 90 } : { left: x - 90 - PHOTO_W }),
-                        }}
-                        initial={false}
-                        animate={visible ? { opacity: 1, x: 0, scale: 1 } : { opacity: 0, x: reduceMotion ? 0 : left ? -30 : 30, scale: 0.94 }}
-                        transition={{ duration: reduceMotion ? 0.01 : 0.6, ease: EASE_PREMIUM }}
-                      >
-                        <JourneyPhoto m={m} i={i} alignLeft={left} />
-                      </motion.div>
-                    </div>
-                  );
-                })}
-              </motion.div>
-            </motion.div>
-
-            {/* Final view - the golden trophy collection. Click a trophy: it flies to the left
-                and its Accolades photo + details appear on the right. */}
-            <motion.div
-              className="absolute inset-0"
-              style={{ opacity: overviewOpacity, pointerEvents: overviewPointer }}
-            >
-              {selected === null ? (
-                <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
-                  <p className="font-body text-[14px] text-surface-500 m-0">Click a trophy to see its award</p>
+          <ol className="list-none m-0 p-0">
+            {JOURNEY_MILESTONES.map((m) => {
+              const x = JOURNEY_X[m.n];
+              const y = markerY(m.n);
+              const textLeft = JOURNEY_TEXT_LEFT.has(m.n);
+              return (
+                <li key={m.title}>
+                  <div className="absolute flex flex-col items-center -translate-x-1/2" style={{ left: `${x}%`, top: y - 75 }}>
+                    <Trophy i={m.n} height={62} />
+                    <span className="block w-[18px] h-[18px] rounded-full bg-white mt-1" style={{ border: `3px solid ${m.color}` }} />
+                  </div>
                   <div
-                    className="relative w-full"
+                    className={`absolute ${textLeft ? 'text-right' : 'text-left'}`}
                     style={{
-                      maxWidth: Math.round((viewH - 70) * (GOLD_ROW.vw / GOLD_ROW.vh)),
-                      aspectRatio: `${GOLD_ROW.vw} / ${GOLD_ROW.vh}`,
+                      top: y - 12,
+                      width: `min(380px, calc(${textLeft ? x : 100 - x}% - 24px))`,
+                      ...(textLeft ? { right: `calc(${100 - x}% + 22px)` } : { left: `calc(${x}% + 22px)` }),
                     }}
                   >
-                    {JOURNEY_MILESTONES.map((m, i) => {
-                      const { x0, y0, w, h } = goldBox(m.n);
-                      return (
-                        <div key={m.title}>
-                          <motion.button
-                            type="button"
-                            layoutId={`gold-trophy-${m.n}`}
-                            onClick={() => setSelected(i)}
-                            aria-label={m.title}
-                            title={m.title}
-                            whileHover={reduceMotion ? undefined : { y: -8, scale: 1.05 }}
-                            className="absolute p-0 border-0 bg-transparent cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 rounded-md"
-                            style={{
-                              left: `${(x0 / GOLD_ROW.vw) * 100}%`,
-                              top: `${((y0 - GOLD_ROW.y0) / GOLD_ROW.vh) * 100}%`,
-                              width: `${(w / GOLD_ROW.vw) * 100}%`,
-                              height: `${(h / GOLD_ROW.vh) * 100}%`,
-                              ...goldTrophyStyle(m.n),
-                            }}
-                          />
-                          <span
-                            className="absolute text-center font-heading font-bold pointer-events-none"
-                            style={{
-                              left: `${((x0 + w / 2) / GOLD_ROW.vw) * 100}%`,
-                              top: `${((y0 + h + 6 - GOLD_ROW.y0) / GOLD_ROW.vh) * 100}%`,
-                              transform: 'translateX(-50%)',
-                              width: 96,
-                              fontSize: 11,
-                              lineHeight: 1.25,
-                              color: m.color,
-                            }}
-                          >
-                            {TROPHY_SHORT[m.n]}
-                          </span>
-                        </div>
-                      );
-                    })}
+                    <h3 className="font-heading font-bold text-[16px] leading-[1.25] m-0" style={{ color: m.color }}>
+                      {m.title}
+                    </h3>
+                    <div className="font-body text-[13.5px] text-surface-600 leading-[1.4] mt-0.5">{m.by}</div>
                   </div>
-                </div>
-              ) : (
-                <div className="absolute inset-0 flex items-center justify-center gap-10 lg:gap-16 px-6">
-                  <motion.div
-                    layoutId={`gold-trophy-${JOURNEY_MILESTONES[selected].n}`}
-                    className="flex-none"
-                    style={{
-                      height: Math.min(380, viewH - 70),
-                      aspectRatio: `${goldBox(JOURNEY_MILESTONES[selected].n).w} / ${goldBox(JOURNEY_MILESTONES[selected].n).h}`,
-                      ...goldTrophyStyle(JOURNEY_MILESTONES[selected].n),
-                    }}
-                    transition={{ duration: reduceMotion ? 0.01 : 0.7, ease: EASE_PREMIUM }}
-                  />
-                  <motion.div
-                    key={selected}
-                    className="flex flex-col gap-4 flex-1 max-w-[640px] min-w-0"
-                    initial={{ opacity: 0, x: reduceMotion ? 0 : 50 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: reduceMotion ? 0.01 : 0.6, ease: EASE_PREMIUM, delay: reduceMotion ? 0 : 0.3 }}
-                  >
-                    <JourneyPhoto
-                      m={JOURNEY_MILESTONES[selected]}
-                      i={selected}
-                      maxH={viewH - 190}
-                      showPlaceholder={false}
-                    />
-                    <div>
-                      <p className="font-heading font-bold text-[28px] leading-[1.2] m-0" style={{ color: JOURNEY_MILESTONES[selected].color }}>
-                        {JOURNEY_MILESTONES[selected].title}
-                      </p>
-                      <p className="font-body text-[17px] text-surface-500 leading-[1.45] m-0 mt-2">
-                        {JOURNEY_MILESTONES[selected].by}
-                      </p>
-                    </div>
-                  </motion.div>
-
-                  <div className="absolute top-1 right-2 flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setSelected((selected + total - 1) % total)}
-                      aria-label="Previous trophy"
-                      className="w-10 h-10 rounded-full bg-white border border-surface-200 text-heading font-bold cursor-pointer hover:bg-surface-100 transition-colors"
-                    >
-                      ‹
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setSelected((selected + 1) % total)}
-                      aria-label="Next trophy"
-                      className="w-10 h-10 rounded-full bg-white border border-surface-200 text-heading font-bold cursor-pointer hover:bg-surface-100 transition-colors"
-                    >
-                      ›
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setSelected(null)}
-                      className="h-10 px-5 rounded-full bg-brand-600 hover:bg-brand-700 text-white font-heading font-bold text-[12.5px] uppercase tracking-[0.04em] cursor-pointer transition-colors"
-                    >
-                      All trophies
-                    </button>
-                  </div>
-                </div>
-              )}
-            </motion.div>
-
-            <span className="absolute left-2 bottom-3 font-body text-[13px] font-bold text-surface-400 tabular-nums">
-              {String(count).padStart(2, '0')} / {String(total).padStart(2, '0')}
-            </span>
-          </div>
+                </li>
+              );
+            })}
+          </ol>
         </div>
       </div>
     </section>
@@ -584,11 +303,9 @@ function DesktopJourneyTimeline({ onPageChange }) {
 }
 
 
-// Mobile / tablet (< lg) and reduced-motion fallback - plain stacked
-// milestone list, reveal-on-scroll (whileInView) per card instead of a
-// pinned/scroll-scrubbed timeline. No sticky container, no 320vh scroll
-// track - those don't translate to short, narrow touch viewports.
-function MobileJourneyTimeline({ onPageChange, isReducedMotion = false }) {
+// Mobile / tablet (< lg) - the same journey as a plain static stacked list,
+// since the winding picture needs more width than a phone has.
+function MobileJourneyTimeline({ onPageChange }) {
   return (
     <section className="relative w-full bg-page py-[52px]">
       <div className="mx-auto max-w-[720px] w-full px-4 sm:px-6 flex flex-col gap-8">
@@ -612,15 +329,8 @@ function MobileJourneyTimeline({ onPageChange, isReducedMotion = false }) {
         <div className="relative flex flex-col">
           <div className="absolute left-[20px] top-2 bottom-2 w-[2px] bg-surface-200" aria-hidden="true" />
 
-          {JOURNEY_MILESTONES.map((m, i) => (
-            <motion.div
-              key={m.title}
-              initial={{ opacity: 0, y: isReducedMotion ? 0 : 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: isReducedMotion ? 0.01 : 0.5, ease: EASE_PREMIUM, delay: isReducedMotion ? 0 : 0.05 }}
-              className="relative flex gap-5 pb-8 last:pb-0"
-            >
+          {JOURNEY_MILESTONES.map((m) => (
+            <div key={m.title} className="relative flex gap-5 pb-8 last:pb-0">
               <span className="relative z-10 flex-shrink-0 w-[42px] h-[42px] rounded-full flex items-center justify-center bg-white border-2" style={{ borderColor: m.color }}>
                 <Trophy i={m.n} height={28} />
               </span>
@@ -641,7 +351,7 @@ function MobileJourneyTimeline({ onPageChange, isReducedMotion = false }) {
                   />
                 )}
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>
